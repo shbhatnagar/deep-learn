@@ -1,0 +1,130 @@
+{
+ "title": "Bayesian A/B testing for founders",
+ "ideas": [
+  {
+   "title": "1 Belief about p",
+   "status": "learned",
+   "prereqs": [
+    "Bayes rule (known)",
+    "binomial likelihood (known)",
+    "Beta distribution (probe)"
+   ],
+   "leaves": [
+    "Threshold: data fixed, p random",
+    "Watch out: p (rate) is not P (probability)",
+    "Picture: p is an unseen location; each visitor is a noisy shot; the posterior is the cloud of plausible locations",
+    "Sd shrinks as 1/sqrt(n): doubling A's visitors gives sd x 0.7068 (computed)",
+    "Mechanism: posterior is proportional to likelihood x prior; flat prior drops out, leaving p^s (1-p)^(n-s)",
+    "Watch out: P(pB > median of pA) = 0.997 is not P(B beats A) = 0.9735",
+    "Rung 4 (link to own field): a 95% interval is the frequentist staple; the question is what it claims",
+    "Feynman passed: belief about p after the counts, no jargon"
+   ]
+  },
+  {
+   "title": "2 Beta update",
+   "status": "todo",
+   "prereqs": [
+    "conjugate prior (gap)"
+   ],
+   "leaves": [
+    "Not yet taught: learner stated the Beta update in turn 1; check it before calling this learned"
+   ]
+  },
+  {
+   "title": "3 The prior",
+   "status": "in_progress",
+   "leaves": [
+    "The prior is explicit and written down, so it can be attacked",
+    "Sensitivity check, 200k draws (computed): P(B>A) flat 0.9735, Beta(2,20) 0.9732, Beta(10,90) 0.9725, Beta(480,9520) 0.9173",
+    "Watch out: a prior carrying pseudo-visitors comparable to the data can move the answer a lot"
+   ]
+  },
+  {
+   "title": "4 P(B beats A)",
+   "status": "in_progress",
+   "prereqs": [
+    "Monte Carlo sampling (probe)"
+   ],
+   "leaves": [
+    "Method: draw p_A and p_B from their posteriors, count the share of draws with p_B > p_A",
+    "Strong-prior case (computed): A posterior Beta(960,19040), B Beta(1020,18980), P(B>A) 0.9173",
+    "Numbers: P(B>A) 0.9735 (200k draws) vs 1 - one-sided p 0.9731: within Monte Carlo error (~0.0004), not identical",
+    "Watch out: a p-value is P(data this extreme | equal rates), not P(B is better | data)"
+   ]
+  },
+  {
+   "title": "5 Credible vs CI",
+   "status": "in_progress",
+   "prereqs": [
+    "confidence interval (known)"
+   ],
+   "leaves": [
+    "Numbers for B minus A: credible [-0.0001, 0.0121] (sampling) and Wald CI [-0.0001, 0.0121] (formula); agree to 4 dp (computed)",
+    "Watch out: a 95% CI's 95% belongs to the procedure over repeated experiments; a 95% credible interval gives P(p in interval | data, prior) = 0.95"
+   ]
+  },
+  {
+   "title": "6 Expected loss",
+   "status": "in_progress",
+   "leaves": [
+    "Expected loss: average shortfall versus the better arm, weighted by the posterior",
+    "Flat prior, 200k draws (computed): ship B 0.0032 points; ship A 0.6022 points; P(B worse) 0.0265",
+    "Limit: expected loss in points is linear by assumption; founders' utility is not; needs revenue per point (not in the illustrative data)"
+   ]
+  },
+  {
+   "title": "7 Founder story",
+   "status": "in_progress",
+   "leaves": [
+    "Explain-back to founders: pending (no p-values, no 'posterior')"
+   ]
+  }
+ ],
+ "glossary": [
+  "p   conversion rate, unitless, A ~4.8%, B ~5.4% (illustrative, not your data)",
+  "alpha, beta   Beta counts (pseudo-counts), unitless; Beta(1,1) is flat",
+  "sd   posterior standard deviation of p, unitless (A ~0.214 points, B ~0.226 points, illustrative)",
+  "density   height of a posterior curve, per percentage point; area under it = probability",
+  "s, n   successes and visitors per arm, counts, unitless; B: s = 540, n = 10,000",
+  "CI   confidence interval: 95% of intervals built this way cover the true value (frequentist, procedure)",
+  "credible interval   interval holding 95% posterior probability for p, given data and prior",
+  "posterior   updated belief about p after the data: prior times likelihood, normalised",
+  "pseudo-visitors   weight the prior carries, unitless; Beta(480,9520) carries 10,000",
+  "Monte Carlo   estimate from random draws; error about sqrt(p(1-p)/N), 0.0004 at N = 200,000",
+  "expected loss   average shortfall versus the better arm, in rate points, averaged over the posterior"
+ ],
+ "visuals": [
+  {
+   "file": "visuals/core_ideas.svg",
+   "aspect": 0.5833
+  },
+  {
+   "file": "visuals/posterior_densities.svg",
+   "aspect": 0.5938
+  },
+  {
+   "file": "visuals/interval_two_claims.svg",
+   "aspect": 0.4063
+  },
+  {
+   "file": "visuals/prior_sensitivity.svg",
+   "aspect": 0.4265
+  },
+  {
+   "file": "visuals/expected_loss.svg",
+   "aspect": 0.4688
+  }
+ ],
+ "resume": {
+  "stopped_at": "end of session 1: idea 7 explain-back pending; idea 2 check pending; idea 5 quiz pending",
+  "open_question": "Explain the ship decision to founders in 2 to 4 plain sentences, using expected loss, with no p-values.",
+  "review": [
+   "Beta update (idea 2)",
+   "prior weight vs n (idea 3 Feynman pending)",
+   "P(B>median A) is not P(B>A)",
+   "p-value is not P(B better)",
+   "CI claim vs credible claim",
+   "expected loss is linear in points, not in money"
+  ]
+ }
+}

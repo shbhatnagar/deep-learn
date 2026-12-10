@@ -1,0 +1,10 @@
+{
+  "name": "deep-learn",
+  "description": "Visual-first tutoring for any concept: prerequisite tree, picture before equation, a why ladder at least four levels deep, Feynman explain-back, active quizzing, a mastery gate and a live revision mind map.",
+  "version": "1.0.0",
+  "author": { "name": "shbhatnagar" },
+  "homepage": "https://github.com/shbhatnagar/deep-learn",
+  "repository": "https://github.com/shbhatnagar/deep-learn",
+  "license": "MIT",
+  "keywords": ["learning", "tutoring", "socratic", "feynman", "active-recall", "mind-map", "education"]
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="640" height="300" font-family="sans-serif">
+<rect width="640" height="300" fill="#ffffff"/>
+<text x="320" y="28" font-size="14" text-anchor="middle" fill="#333">Expected regret of each ship decision (flat prior, 200k draws, computed)</text>
+<rect x="120" y="51.0" width="150" height="129.0" fill="#9a9a9a"/>
+<text x="195" y="43.0" font-size="13" text-anchor="middle" fill="#333">0.602 points</text>
+<text x="195" y="205" font-size="13" text-anchor="middle" fill="#333">Ship A (if B is better)</text>
+<rect x="370" y="179.0" width="150" height="1.0" fill="#b4501a"/>
+<text x="445" y="171.0" font-size="13" text-anchor="middle" fill="#333">0.003 points</text>
+<text x="445" y="205" font-size="13" text-anchor="middle" fill="#333">Ship B (if A is better)</text>
+<line x1="60" y1="180" x2="600" y2="180" stroke="#333"/>
+<text x="320" y="250" font-size="13" text-anchor="middle" fill="#333">P(B is worse than A) = 0.026, so shipping B carries a small chance of a small regret.</text>
+</svg>

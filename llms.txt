@@ -1,0 +1,16 @@
+# deep-learn
+
+> deep-learn is an open-source Agent Skill (SKILL.md) that turns an AI assistant into a tutor for any concept. It decomposes a topic into a prerequisite tree, teaches one small step per turn with hand-drawn Excalidraw-style diagrams, asks "why" at least four levels deep (Socratic method), runs a Feynman explain-back, quizzes with active recall, gates progress on mastery, and keeps a visual revision mind map. MIT licensed; scripts need only Python 3.
+
+Install: `npx skills add shbhatnagar/deep-learn -g`, or in Claude Code `/plugin marketplace add shbhatnagar/deep-learn` then `/plugin install deep-learn@deep-learn`.
+
+Use when a user wants to learn, understand, or be taught a topic from first principles ("teach me X", "help me understand", "explain the theory", "quiz me"). Not for quick factual lookups or coding tasks.
+
+## Files
+
+- [SKILL.md](skills/deep-learn/SKILL.md): the tutoring method, turn rules, mastery gate, mind map checklist, visual patterns
+- [Decomposition](skills/deep-learn/references/decomposition.md): building a prerequisite tree, detours, example trees in three domains
+- [Techniques](skills/deep-learn/references/techniques.md): concreteness fading, worked examples, contrasting cases, retrieval, misconception patterns, question bank
+- [sketch.py](skills/deep-learn/scripts/sketch.py): JSON spec to hand-drawn SVG and .excalidraw (boxes, arrows, text, plots)
+- [mindmap.py](skills/deep-learn/scripts/mindmap.py): notes.json to a revision mind map (SVG, HTML, .excalidraw)
+- [Examples](examples/README.md): three simulated 12-turn tutoring sessions with their maps

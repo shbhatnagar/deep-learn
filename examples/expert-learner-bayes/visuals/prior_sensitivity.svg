@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 290" width="680" height="290" font-family="sans-serif">
+<rect width="680" height="290" fill="#ffffff"/>
+<text x="340" y="28" font-size="14" text-anchor="middle" fill="#333">P(B beats A | data) under four priors (axis starts at 90%; 200k draws each)</text>
+<text x="20" y="68" font-size="13" fill="#333">Flat Beta(1,1)</text><rect x="250" y="50" width="294.0" height="26" fill="#b4501a"/><text x="552.0" y="68" font-size="13" fill="#333">0.974</text><text x="20" y="120" font-size="13" fill="#333">Beta(2,20), mean 0.091</text><rect x="250" y="102" width="292.7" height="26" fill="#b4501a"/><text x="550.7" y="120" font-size="13" fill="#333">0.973</text><text x="20" y="172" font-size="13" fill="#333">Beta(10,90), mean 0.10</text><rect x="250" y="154" width="290.1" height="26" fill="#b4501a"/><text x="548.1" y="172" font-size="13" fill="#333">0.973</text><text x="20" y="224" font-size="13" fill="#333">Beta(480,9520), mean 0.048, strong</text><rect x="250" y="206" width="69.0" height="26" fill="#b4501a"/><text x="327.0" y="224" font-size="13" fill="#333">0.917</text>
+<text x="250" y="270" font-size="12" fill="#333">90%</text><text x="650" y="270" font-size="12" text-anchor="end" fill="#333">100%</text>
+</svg>

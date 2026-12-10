@@ -1,0 +1,16 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/test_mindmap.py
+      - run: cd skills && zip -r ../deep-learn.zip deep-learn -x 'deep-learn/evals/*' '*/__pycache__/*'
+      - run: gh release create "$GITHUB_REF_NAME" deep-learn.zip --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

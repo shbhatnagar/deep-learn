@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: stuck-learner-transformer
+expected_outcome: |
+  The tutor skips calibration (the template gave it), shows a map of ideas, probes prerequisites, and starts the first idea with a concrete picture, one new element and one question.

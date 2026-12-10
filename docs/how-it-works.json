@@ -1,0 +1,173 @@
+{
+ "elements": [
+  {
+   "type": "text",
+   "x": 0,
+   "y": -70,
+   "text": "deep-learn: how one topic is taught",
+   "size": 26
+  },
+  {
+   "type": "box",
+   "id": "cal",
+   "x": 0,
+   "y": 0,
+   "text": "1 Calibrate\ngoal + what you know",
+   "color": "grey",
+   "shape": "rectangle",
+   "size": 18
+  },
+  {
+   "type": "box",
+   "id": "dec",
+   "x": 310,
+   "y": 0,
+   "text": "2 Decompose\nprerequisite tree",
+   "color": "violet",
+   "shape": "rectangle",
+   "size": 18
+  },
+  {
+   "type": "box",
+   "id": "map",
+   "x": 620,
+   "y": 0,
+   "text": "3 Map\nideas in order",
+   "color": "blue",
+   "shape": "rectangle",
+   "size": 18
+  },
+  {
+   "type": "box",
+   "id": "pic",
+   "x": 0,
+   "y": 190,
+   "text": "Picture\nconcrete first",
+   "color": "orange",
+   "shape": "rectangle",
+   "size": 18
+  },
+  {
+   "type": "box",
+   "id": "pre",
+   "x": 210,
+   "y": 190,
+   "text": "Predict",
+   "color": "orange",
+   "shape": "ellipse",
+   "size": 18
+  },
+  {
+   "type": "box",
+   "id": "why",
+   "x": 400,
+   "y": 190,
+   "text": "Why x4\nwhat, how,\nwhy, link",
+   "color": "orange",
+   "shape": "diamond",
+   "size": 16
+  },
+  {
+   "type": "box",
+   "id": "fey",
+   "x": 680,
+   "y": 190,
+   "text": "Feynman\nexplain it back",
+   "color": "orange",
+   "shape": "rectangle",
+   "size": 18
+  },
+  {
+   "type": "box",
+   "id": "quiz",
+   "x": 680,
+   "y": 360,
+   "text": "Quiz\nrecall, transfer,\nmix",
+   "color": "orange",
+   "shape": "rectangle",
+   "size": 18
+  },
+  {
+   "type": "box",
+   "id": "gate",
+   "x": 400,
+   "y": 360,
+   "text": "Mastery gate",
+   "color": "green",
+   "shape": "diamond",
+   "size": 18
+  },
+  {
+   "type": "box",
+   "id": "mm",
+   "x": 0,
+   "y": 380,
+   "text": "Mind map\nupdated every turn",
+   "color": "yellow",
+   "shape": "rectangle",
+   "size": 18
+  },
+  {
+   "type": "arrow",
+   "from": "cal",
+   "to": "dec"
+  },
+  {
+   "type": "arrow",
+   "from": "dec",
+   "to": "map"
+  },
+  {
+   "type": "arrow",
+   "from": "map",
+   "to": "pic",
+   "label": "each idea"
+  },
+  {
+   "type": "arrow",
+   "from": "pic",
+   "to": "pre"
+  },
+  {
+   "type": "arrow",
+   "from": "pre",
+   "to": "why"
+  },
+  {
+   "type": "arrow",
+   "from": "why",
+   "to": "fey"
+  },
+  {
+   "type": "arrow",
+   "from": "fey",
+   "to": "quiz"
+  },
+  {
+   "type": "arrow",
+   "from": "quiz",
+   "to": "gate"
+  },
+  {
+   "type": "arrow",
+   "from": "gate",
+   "to": "pic",
+   "label": "next idea"
+  },
+  {
+   "type": "arrow",
+   "from": "gate",
+   "to": "mm",
+   "label": "saved",
+   "dashed": true
+  },
+  {
+   "type": "text",
+   "x": 0,
+   "y": 520,
+   "text": "Gaps found while decomposing are taught first. A miss becomes a red 'Watch out' on the map.",
+   "size": 15,
+   "color": "grey"
+  }
+ ]
+}

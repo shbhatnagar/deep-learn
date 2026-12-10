@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: impatient-learner-public-key
+expected_outcome: |
+  The tutor asks one short calibration question for the missing goal and background, then teaches without handing over the full answer.

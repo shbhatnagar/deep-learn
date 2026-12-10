@@ -1,0 +1,18 @@
+<svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, Arial, sans-serif">
+  <rect width="700" height="260" fill="#ffffff"/>
+  <g font-size="14" text-anchor="middle" fill="#191919">
+    <rect x="30" y="90" width="150" height="70" rx="10" fill="#dbe9fb" stroke="#1e5aa8" stroke-width="2"/>
+    <text x="105" y="120">Alice</text><text x="105" y="142" font-size="11">keeps a, sends A</text>
+    <rect x="275" y="90" width="150" height="70" rx="10" fill="#fde2e0" stroke="#b3261e" stroke-width="2"/>
+    <text x="350" y="120">Eve</text><text x="350" y="142" font-size="11">in the middle</text>
+    <rect x="520" y="90" width="150" height="70" rx="10" fill="#dbe9fb" stroke="#1e5aa8" stroke-width="2"/>
+    <text x="595" y="120">Bob</text><text x="595" y="142" font-size="11">keeps b, sends B</text>
+  </g>
+  <g stroke="#888" stroke-width="1.5" fill="none">
+    <path d="M180 115 H275"/><path d="M425 115 H520"/>
+  </g>
+  <text x="228" y="60" font-size="11" text-anchor="middle" fill="#555">Alice sends A, Eve catches it</text>
+  <text x="472" y="60" font-size="11" text-anchor="middle" fill="#555">Bob sends B, Eve catches it</text>
+  <text x="350" y="200" font-size="12" text-anchor="middle" fill="#555">Eve sends her own public value to each side.</text>
+  <text x="350" y="222" font-size="12" text-anchor="middle" fill="#555">Alice and Bob each think they share a key with the other.</text>
+</svg>

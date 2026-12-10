@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: expert-learner-bayes
+expected_outcome: |
+  The tutor pitches at expert level, skips basics the learner knows, links new ideas to frequentist concepts, and still asks one question per turn.

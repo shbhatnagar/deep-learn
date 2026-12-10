@@ -1,0 +1,47 @@
+"""Run: python3 tests/test_mindmap.py  (no dependencies)."""
+import json, os, subprocess, sys, tempfile
+
+SCRIPT = os.path.join(os.path.dirname(__file__), "..", "skills", "deep-learn", "scripts", "mindmap.py")
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 50"><rect width="100" height="50" fill="#ddd"/></svg>'
+
+
+def build(notes):
+    d = tempfile.mkdtemp()
+    os.makedirs(os.path.join(d, "visuals"))
+    open(os.path.join(d, "visuals", "v.svg"), "w").write(SVG)
+    path = os.path.join(d, "topic.json")
+    json.dump(notes, open(path, "w"))
+    out = subprocess.run([sys.executable, SCRIPT, path], capture_output=True, text=True)
+    return d, out
+
+
+# Minimal notes (only required fields) build.
+d, out = build({"title": "T", "ideas": [{"title": "1 A", "status": "todo"}]})
+assert out.returncode == 0, out.stderr
+assert os.path.exists(os.path.join(d, "topic.excalidraw")) and os.path.exists(os.path.join(d, "mindmap.html"))
+
+# Full notes: prereqs, watch-out leaf, glossary, visual, resume all render.
+d, out = build({"title": "T", "ideas": [
+    {"title": "1 A", "status": "learned", "prereqs": ["x (known)"], "leaves": ["a = b / c", "Watch out: b is not c"]},
+    {"title": "2 B", "status": "in_progress", "leaves": ["d"]}],
+    "glossary": ["a  thing, unit"], "visuals": [{"file": "visuals/v.svg"}],
+    "resume": {"stopped_at": "idea 2", "open_question": "why d?", "review": ["b vs c"]}})
+assert out.returncode == 0, out.stderr
+doc = json.load(open(os.path.join(d, "topic.excalidraw")))
+texts = [e["text"] for e in doc["elements"] if e["type"] == "text"]
+assert any(t.startswith("Needs: x") for t in texts)
+assert any("RESUME HERE" in t for t in texts)
+img = [e for e in doc["elements"] if e["type"] == "image"]
+assert len(img) == 1 and abs(img[0]["height"] / img[0]["width"] - 0.5) < 1e-9  # aspect read from viewBox
+assert "Watch out" in open(os.path.join(d, "mindmap.html")).read()
+# Empty ideas list still builds.
+d, out = build({"title": "T", "ideas": []})
+assert out.returncode == 0, out.stderr
+print("ok: 3 builds (empty ideas too); aspect from viewBox; 2 builds, prereqs, watch-out, resume, glossary and visual all rendered")
+
+# The ported rough.js generator must match JavaScript's Park-Miller sequence (Math.imul based), so seeds draw the same.
+sys.path.insert(0, os.path.dirname(SCRIPT))
+from sketch import Rough  # noqa: E402
+r = Rough(1)
+assert [round(r.rand(), 6) for _ in range(2)] == [2.2e-05, 0.085032]
+print("ok: rough.js random sequence matches")

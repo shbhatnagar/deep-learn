@@ -1,0 +1,25 @@
+{
+  "title": "How two strangers share a secret",
+  "ideas": [
+    {"title": "0 Calibration", "status": "learned", "leaves": ["Goal: board decision on using it in our product", "Assumed: algebra known, modular arithmetic new"]},
+    {"title": "1 One-way step", "status": "learned", "leaves": ["5^6 mod 23 = 8, by stepping and wrapping at 23", "Watch out: mod is the remainder, 25 mod 23 = 2, not a fraction", "Forward takes 6 steps; reverse search takes up to 22 tries", "Transfer: with a = 13, Alice sends 21 (checked)"], "prereqs": ["modular arithmetic (taught in this idea)", "powers and exponents (known)"]},
+    {"title": "2 Shared secret from exponents", "status": "learned", "leaves": ["Alice: secret a = 6, sends A = 8. Bob: secret b = 15, sends B = 19", "Both end at the same value: 2", "Exponents multiply: both sides reach 5^(a*b), so both get the same number"]},
+    {"title": "3 Public and private: the swap", "status": "learned", "leaves": ["Alice and Bob swap A and B; each keeps a or b private"]},
+    {"title": "4 Why Eve fails", "status": "learned", "leaves": ["Watch out: A times B mod p gives 14, not the secret", "Eve needs a or b; the reverse step is the protection", "At 2048 bits, guess-and-check is about 10^616 tries", "The reverse step is believed hard, not proven hard", "Best known classical attack: number field sieve, subexponential, still too slow at 2048 bits", "Watch out: unbreakable overclaims; say believed hard"]},
+    {"title": "5 Authentication gap", "status": "in_progress", "leaves": ["Protocol alone proves no identity", "Eve in the middle: each side shares a key with Eve", "Fix: signed public values; a certificate ties a name to a key (TLS)"], "prereqs": ["who you are talking to (known)", "certificates and signatures (probe)"]},
+    {"title": "6 Quantum break", "status": "in_progress", "leaves": ["Shor's algorithm: discrete log in polynomial time on a quantum computer (checked, web)", "Watch out: confidence 5 that it stays safe was wrong; the cost of the reverse step is what changes", "Timeline for a large quantum computer: not checked, UNVERIFIED"]}
+  ],
+  "glossary": [
+    "p   public prime, 23 in the toy example, 2048 bits in practice",
+    "g   public base, 5 in the toy example",
+    "mod remainder after dividing: 25 mod 23 = 2",
+    "a, b  private exponents, never sent (confusion: easy to mix up with A, B)",
+    "A, B  public values sent: A = g^a mod p (confusion: capital letter, not the exponent)"
+  ],
+  "visuals": [
+    {"file": "visuals/core_ideas_map.svg", "aspect": 0.4286, "width": 700},
+    {"file": "visuals/powers_of_5_mod_23.svg", "aspect": 0.1857, "width": 700},
+    {"file": "visuals/mitm_exchange.svg", "aspect": 0.3714, "width": 700}
+  ],
+  "resume": {"stopped_at": "end of session, tutor turn 12: mastery gate passed for ideas 1 to 4", "open_question": "which decision the learner brings to the board: authentication fix or quantum migration", "review": ["mod is remainder not fraction", "A and B are sent, a and b are kept", "A times B mod p is not the secret", "say believed hard, not unbreakable", "Eve in the middle: no identity without signatures", "confidence 5 on quantum safety was wrong"]}
+}

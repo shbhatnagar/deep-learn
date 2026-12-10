@@ -1,0 +1,112 @@
+{
+ "title": "Transformer: how voltage steps up or down",
+ "ideas": [
+  {
+   "title": "1 Changing flux makes voltage",
+   "status": "in_progress",
+   "prereqs": [
+    "Current in a coil makes a field (probe passed)",
+    "AC alternates (known)"
+   ],
+   "leaves": [
+    "Current in a coil = bar magnet",
+    "Steady field: no voltage",
+    "Changing flux induces EMF (volts)",
+    "Watch out: EMF is not a battery voltage",
+    "Faster change, bigger EMF (quarter-cycle foothold)",
+    "EMF doubles when frequency doubles (651 V vs 325 V)"
+   ]
+  },
+  {
+   "title": "2 Two coils share flux",
+   "status": "in_progress",
+   "leaves": [
+    "Limit: no load, primary draws only a small current",
+    "Primary current rises with the load",
+    "Secondary current opposes the core flux change (Lenz)",
+    "Watch out: 'adds to the flux' is the natural wrong guess"
+   ]
+  },
+  {
+   "title": "3 Voltage ratio = turns ratio",
+   "status": "todo",
+   "leaves": []
+  },
+  {
+   "title": "4 Current ratio, power in = out",
+   "status": "in_progress",
+   "leaves": [
+    "Ideal: power in = power out (no loss)",
+    "Watch out: step up changes voltage, not energy",
+    "Power P = V x I, W",
+    "Output current 10 A = P / V (answer given by learner)",
+    "Load sets output current; source supplies power",
+    "Watch out: transformer creates no energy (learner said it twice)",
+    "Current flips: big voltage side, small current (1 in 10)"
+   ]
+  },
+  {
+   "title": "5 Load sets current (Ohm's law)",
+   "status": "in_progress",
+   "leaves": [
+    "23 V over 4.6 ohm = 5 A (learner, by Ohm's law)",
+    "Output current sets from the load (I = V / R)",
+    "Primary draws 1 A for 10 A out (learner, correct)"
+   ]
+  },
+  {
+   "title": "6 Why AC, not DC",
+   "status": "in_progress",
+   "leaves": [
+    "Steady DC: no changing flux, so no EMF",
+    "Watch out: volts are not the issue; change is",
+    "Mains is AC so the flux keeps changing"
+   ]
+  },
+  {
+   "title": "7 Power supply checks",
+   "status": "todo",
+   "leaves": []
+  }
+ ],
+ "glossary": [
+  "V    voltage, volts; mains 230 V rms",
+  "f    frequency, Hz; mains 50 Hz",
+  "N    turns in a coil; example 1000",
+  "Phi  flux, Wb; example peak 1.04 mWb",
+  "EMF  voltage a changing flux induces, V; not a battery; peak 325 V in example",
+  "f    frequency, Hz (cycles per second); 50 Hz = 20 ms per cycle",
+  "P    power, W; 230 V x 1 A = 230 W in example",
+  "I    current, A; primary side 1 A in example"
+ ],
+ "visuals": [
+  {
+   "file": "visuals/map_overview.svg",
+   "aspect": 0.821
+  },
+  {
+   "file": "visuals/coil_field.svg",
+   "aspect": 0.4642857142857143
+  },
+  {
+   "file": "visuals/emf_vs_flux.svg",
+   "aspect": 0.5714285714285714
+  },
+  {
+   "file": "visuals/energy_balance.svg",
+   "aspect": 0.5357142857142857
+  }
+ ],
+ "resume": {
+  "stopped_at": "idea 6 done; mastery gate not passed; asked Feynman explain-back",
+  "open_question": "Explain in two to four plain sentences to the design engineers why a transformer needs AC.",
+  "review": [
+   "Steady field gives no voltage",
+   "Watch out: step up is voltage, not energy",
+   "Watch out: transformer creates no energy",
+   "Watch out: secondary flux opposes, does not add",
+   "Watch out: volts are not the issue; change is",
+   "Current flips: big voltage, small current"
+  ]
+ }
+}

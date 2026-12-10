@@ -1,0 +1,14 @@
+{
+  "name": "deep-learn",
+  "description": "deep-learn tutoring skill for Claude",
+  "owner": { "name": "shbhatnagar" },
+  "plugins": [
+    {
+      "name": "deep-learn",
+      "description": "Visual-first tutoring for any concept, with a why ladder, Feynman loop, quizzes and a live mind map.",
+      "version": "1.0.0",
+      "source": "./",
+      "author": { "name": "shbhatnagar" }
+    }
+  ]
+}
