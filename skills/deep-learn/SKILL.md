@@ -68,7 +68,7 @@ The learner revises from it, so it holds everything from the chat worth remember
 - **Checklist at the end of every teaching turn:**
   1. every new concept, rule or result is a leaf under its idea, in the learner's words when they said it well;
   2. every new symbol is in the glossary with meaning, unit, real value, and any confusion it invites;
-  3. every visual shown in chat has a static SVG on the map (snapshot interactive ones at a sensible setting, computed from real values);
+  3. every visual shown in chat has a static SVG on the map (snapshot interactive ones at a sensible setting, computed from real values), with `"idea": n` (its 1-based position in `ideas`) so it sits beside the leaves it explains; only the overview of all ideas goes without one;
   4. quiz misses and misconceptions are "Watch out" leaves;
   5. an idea's status becomes "learned" only after it passes the mastery gate;
   6. `resume` holds where you stopped, the open question and the review queue (retire an item once the learner gets it right in two later reviews);

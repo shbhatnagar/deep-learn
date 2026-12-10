@@ -100,19 +100,23 @@
   },
   {
    "file": "visuals/posterior_densities.svg",
-   "aspect": 0.5938
+   "aspect": 0.5938,
+   "idea": 1
   },
   {
    "file": "visuals/interval_two_claims.svg",
-   "aspect": 0.4063
+   "aspect": 0.4063,
+   "idea": 5
   },
   {
    "file": "visuals/prior_sensitivity.svg",
-   "aspect": 0.4265
+   "aspect": 0.4265,
+   "idea": 3
   },
   {
    "file": "visuals/expected_loss.svg",
-   "aspect": 0.4688
+   "aspect": 0.4688,
+   "idea": 6
   }
  ],
  "resume": {
