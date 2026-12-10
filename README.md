@@ -29,7 +29,7 @@ npx skills add shbhatnagar/deep-learn -g
 git clone https://github.com/shbhatnagar/deep-learn.git && ./deep-learn/install.sh
 ```
 
-**Claude.ai:** download `deep-learn.zip` from [Releases](../../releases) and upload it under Settings, Capabilities, Skills.
+**Claude.ai:** download `deep-learn.zip` from [Releases](https://github.com/shbhatnagar/deep-learn/releases) and upload it under Settings, Capabilities, Skills.
 
 The diagrams and mind map need only Python 3, with no packages. You do not need Excalidraw: every visual opens in any browser, and an editable `.excalidraw` copy is saved too.
 
