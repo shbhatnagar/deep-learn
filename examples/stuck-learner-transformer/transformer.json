@@ -86,15 +86,18 @@
   },
   {
    "file": "visuals/coil_field.svg",
-   "aspect": 0.4642857142857143
+   "aspect": 0.4642857142857143,
+   "idea": 1
   },
   {
    "file": "visuals/emf_vs_flux.svg",
-   "aspect": 0.5714285714285714
+   "aspect": 0.5714285714285714,
+   "idea": 1
   },
   {
    "file": "visuals/energy_balance.svg",
-   "aspect": 0.5357142857142857
+   "aspect": 0.5357142857142857,
+   "idea": 4
   }
  ],
  "resume": {

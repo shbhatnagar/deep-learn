@@ -34,6 +34,8 @@ assert any("RESUME HERE" in t for t in texts)
 img = [e for e in doc["elements"] if e["type"] == "image"]
 assert len(img) == 1 and abs(img[0]["height"] / img[0]["width"] - 0.5) < 1e-9  # aspect read from viewBox
 assert "Watch out" in open(os.path.join(d, "mindmap.html")).read()
+# Lanes, not a tree: the only arrows join consecutive ideas, so 2 ideas give exactly 1 arrow.
+assert sum(e["type"] == "arrow" for e in doc["elements"]) == 1
 # Empty ideas list still builds.
 d, out = build({"title": "T", "ideas": []})
 assert out.returncode == 0, out.stderr

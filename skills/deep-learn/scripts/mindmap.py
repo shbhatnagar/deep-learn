@@ -15,8 +15,10 @@ notes.json format (paths in "visuals" are relative to notes.json):
   "visuals": [{"file": "visuals/bucket.svg", "idea": 1}],
   "resume": {"stopped_at": "idea 2, why ladder rung 3", "open_question": "...", "review": ["P vs Pa"]}
 }
-status: learned (blue), in_progress (orange), todo (grey). "Watch out" leaves are red, "Needs:" (prereqs) violet.
-A visual with "idea": n (1-based) sits under that idea's leaves; without it, it goes in the side column.
+Each idea is one framed lane, top to bottom in learning order; the only arrows link idea n to idea n + 1.
+status: learned (blue), in_progress (orange), todo (grey). Prereqs open the lane as one violet "Needs:" leaf;
+"Watch out" leaves are red and close it. A visual with "idea": n (1-based) sits at the right of that idea's lane;
+without it, it goes in the side column.
 Every field except "title" is optional. A visual's size comes from its SVG; "width" overrides the default.
 mindmap.html needs only a browser; it reloads itself every 5 s. Panes that show local files as snapshots need a
 fresh navigate after each build.
@@ -28,6 +30,8 @@ from sketch import Board  # noqa: E402
 
 STATUS = {"learned": "blue", "in_progress": "orange", "todo": "grey"}
 GAP = 80
+PAD = 16  # lane frame padding
+LEAF_CHARS = 56  # leaf text wraps at this many characters
 
 
 def svg_aspect(raw):
@@ -71,37 +75,36 @@ def build(notes_path):
     for v in notes.get("visuals", []):
         (by_idea.setdefault(v["idea"] - 1, []) if v.get("idea") else side).append(v)
 
-    root_w = len(notes["title"]) * 26 * 0.6 + 36
+    # One framed lane per idea, in learning order: title | leaves (needs, points, watch-outs) | that idea's visuals.
+    # Containment shows "belongs to"; the only arrows are idea n -> n+1, so arrows always mean learning order.
     title_w = max(len(i["title"]) for i in ideas) * 20 * 0.6 + 36
-    x_idea, x_leaf, y = root_w + GAP, root_w + title_w + 2 * GAP, 0
-    idea_boxes = []
+    leaf_w = LEAF_CHARS * 16 * 0.6 + 36
+    vis_w = max([v.get("width", 360) for vs in by_idea.values() for v in vs] or [0])
+    right = title_w + GAP / 2 + leaf_w + (vis_w + 24 if vis_w else 0)
+    y = b.text(0, 0, notes["title"], size=30)["height"] + 40
     for n, idea in enumerate(ideas):
         colour = STATUS.get(idea.get("status", "todo"), "grey")
-        leaves = ["Needs: " + p for p in idea.get("prereqs", [])] + (idea.get("leaves", []) or ["(not started)"])
-        kids, ly = [], y
-        for leaf in leaves:
-            c = "red" if leaf.lower().startswith("watch out") else "violet" if leaf.startswith("Needs: ") else colour
-            k = b.box(x_leaf, ly, wrap(leaf), c, size=16)
-            kids.append(k)
-            ly += k["height"] + 16
+        needs = ["Needs: " + "; ".join(idea["prereqs"])] if idea.get("prereqs") else []
+        points = idea.get("leaves", []) or ["(not started)"]
+        traps = [p for p in points if p.lower().startswith("watch out")]
+        ly = vy = y
+        for leaf in needs + [p for p in points if p not in traps] + traps:
+            c = "red" if leaf in traps else "violet" if leaf in needs else colour
+            k = b.box(title_w + GAP / 2, ly, wrap(leaf, LEAF_CHARS), c, w=leaf_w, size=16)
+            _left_align(b, k)
+            ly += k["height"] + 12
         for v in by_idea.get(n, []):
             raw, aspect, fid = load(v)
             w = v.get("width", 360)
-            kids.append(b.image(x_leaf, ly, w, w * aspect, raw, fid))
-            ly += w * aspect + 16
-        block = ly - y - 16
-        ib = b.box(x_idea, 0, idea["title"], colour, size=20, bold=True)
-        ib["y"] = y + block / 2 - ib["height"] / 2
-        _move_label(b, ib)
-        for k in kids:
-            b.arrow(ib, k, color="grey", gap=4, sides=True)
-        idea_boxes.append(ib)
-        y = ly + 30
-    root = b.box(0, 0, notes["title"], "black", size=26, bold=True)
-    root["y"] = y / 2 - root["height"] / 2
-    _move_label(b, root)
-    for ib in idea_boxes:
-        b.arrow(root, ib, color="grey", gap=4, sides=True)
+            b.image(right - w, vy, w, w * aspect, raw, fid)
+            vy += w * aspect + 12
+        bottom = max(ly, vy) - 12
+        if n:  # a short arrow in the gap between lanes: the only arrow kind on the map, so it always means "next"
+            b.line([(title_w / 2, y - PAD - 36), (title_w / 2, y - PAD - 4)], "grey", arrow_end=True)
+        b.box(0, y, idea["title"], colour, w=title_w, size=20, bold=True)
+        b.line([(-PAD, y - PAD), (right + PAD, y - PAD), (right + PAD, bottom + PAD), (-PAD, bottom + PAD), (-PAD, y - PAD)],
+               colour)
+        y = bottom + 2 * PAD + 40
 
     x_side = max(e["x"] + e["width"] for e in b.els if e["type"] in ("rectangle", "image")) + GAP
     vy = 0
@@ -111,6 +114,7 @@ def build(notes_path):
         lines += ["Open question: " + r["open_question"]] if r.get("open_question") else []
         lines += ["Review first: " + "; ".join(r["review"])] if r.get("review") else []
         rb = b.box(x_side, vy, wrap("\n".join(lines), 60), "green", size=16, bold=True)
+        _left_align(b, rb)
         vy += rb["height"] + 40
     if notes.get("glossary"):
         gl = b.box(x_side, vy, "GLOSSARY\n" + "\n".join(notes["glossary"]), "paper", size=16, bold=True)
@@ -131,12 +135,6 @@ def build(notes_path):
             f'<div style="max-width:100%;overflow:auto">{open(stem + ".svg").read()}</div>')
     open(os.path.join(base, "mindmap.html"), "w").write(page)
     return sum(e["type"] in ("rectangle", "ellipse", "diamond", "image") for e in b.els)
-
-
-def _move_label(b, box):
-    """Re-centre a box's bound text after the box moved."""
-    t = b.ids[box["boundElements"][0]["id"]]
-    t["y"] = box["y"] + (box["height"] - t["height"]) / 2
 
 
 def _left_align(b, box):
