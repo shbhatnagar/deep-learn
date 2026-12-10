@@ -83,7 +83,7 @@ Every concept, symbol, unit, diagram and mistake from the session goes onto a ha
 - violet: prerequisites;
 - red: "Watch out" traps;
 - a glossary of symbols and units;
-- each diagram under the idea it explains;
+- one framed lane per idea, in learning order, with its diagrams beside it;
 - a "Resume here" box for the next session.
 
 ![Example revision mind map from a Bayesian A/B testing session](examples/expert-learner-bayes/bayes-ab.svg?v=1.1.0)
