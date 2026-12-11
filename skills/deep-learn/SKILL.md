@@ -66,9 +66,9 @@ Run in order; each stage takes as many turns as it needs.
 The learner revises from it, so it holds everything from the chat worth remembering.
 - Keep a `<topic>.json` notes file in a folder the user chooses (default `learning/<topic>/` in the current project). Build with `python3 scripts/mindmap.py <notes.json>` (format in the script's docstring). It writes an Excalidraw file and `mindmap.html`, and refuses to build if boxes overlap.
 - **Checklist at the end of every teaching turn:**
-  1. every new concept, rule or result is a leaf under its idea, in the learner's words when they said it well;
+  1. every new concept, rule or result is a leaf under its idea, in the learner's words when they said it well. A leaf is a note, not a sentence: at most about 12 words, the full explanation stays in the chat. Start it with a label so every lane reads in the same order: `Picture:`, `How:`, `Numbers:`, `Status:` (learned, pending, Feynman passed) or `Watch out:`; the script sorts by label;
   2. every new symbol is in the glossary with meaning, unit, real value, and any confusion it invites;
-  3. every visual shown in chat has a static SVG on the map (snapshot interactive ones at a sensible setting, computed from real values), with `"idea": n` (its 1-based position in `ideas`) so it sits beside the leaves it explains; only the overview of all ideas goes without one;
+  3. every visual shown in chat has a static SVG on the map (snapshot interactive ones at a sensible setting, computed from real values), with `"idea": n` (its 1-based position in `ideas`) so it sits beside the leaves it explains. The opening overview of all ideas stays off the map: the lanes already show the ideas in order;
   4. quiz misses and misconceptions are "Watch out" leaves;
   5. an idea's status becomes "learned" only after it passes the mastery gate;
   6. `resume` holds where you stopped, the open question and the review queue (retire an item once the learner gets it right in two later reviews);

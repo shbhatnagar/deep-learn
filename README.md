@@ -84,9 +84,11 @@ Every concept, symbol, unit, diagram and mistake from the session goes onto a ha
 - red: "Watch out" traps;
 - a glossary of symbols and units;
 - one framed lane per idea, in learning order, with its diagrams beside it;
-- a "Resume here" box for the next session.
+- a progress line and a "Resume here" box at the top, for the next session.
 
-![Example revision mind map from a Bayesian A/B testing session](examples/expert-learner-bayes/bayes-ab.svg?v=1.1.0)
+[![Top of a revision mind map from a Bayesian A/B testing session: progress, resume box and the first idea's lane](examples/expert-learner-bayes/bayes-ab-top.svg?v=1.1.1)](examples/expert-learner-bayes/bayes-ab.svg)
+
+The top of the map: idea 1 of 7. [Open the full map](examples/expert-learner-bayes/bayes-ab.svg) for all seven lanes and the glossary.
 
 Built by [`scripts/mindmap.py`](skills/deep-learn/scripts/mindmap.py). Teaching diagrams come from [`scripts/sketch.py`](skills/deep-learn/scripts/sketch.py): one small JSON spec gives a sketchy SVG plus an editable `.excalidraw` file. It supports boxes, ellipses, diamonds, labelled arrows, free text and data plots, and refuses to save overlapping elements. The strokes come from a Python port of [rough.js](https://github.com/rough-stuff/rough), the library Excalidraw draws with, run with Excalidraw's own settings (corner radius, roughness, dash pattern, arrowheads). Text uses Excalidraw's own handwriting font, Excalifont (SIL Open Font License), bundled and embedded in each SVG, so drawings look the same on every machine and on GitHub. The output looks like an Excalidraw sketch without needing Excalidraw.
 
