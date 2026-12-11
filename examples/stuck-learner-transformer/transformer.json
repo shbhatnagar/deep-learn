@@ -9,21 +9,21 @@
     "AC alternates (known)"
    ],
    "leaves": [
-    "Current in a coil = bar magnet",
-    "Steady field: no voltage",
-    "Changing flux induces EMF (volts)",
-    "Watch out: EMF is not a battery voltage",
-    "Faster change, bigger EMF (quarter-cycle foothold)",
-    "EMF doubles when frequency doubles (651 V vs 325 V)"
+    "Picture: a current-carrying coil acts like a bar magnet",
+    "How: a steady field gives no voltage",
+    "How: changing flux induces an EMF (volts)",
+    "How: faster change gives bigger EMF (quarter-cycle foothold)",
+    "Numbers: doubling frequency doubles EMF: 651 V vs 325 V",
+    "Watch out: EMF is not a battery voltage"
    ]
   },
   {
    "title": "2 Two coils share flux",
    "status": "in_progress",
    "leaves": [
-    "Limit: no load, primary draws only a small current",
-    "Primary current rises with the load",
-    "Secondary current opposes the core flux change (Lenz)",
+    "How: with no load, the primary draws only a small current",
+    "How: primary current rises with the load",
+    "How: secondary current opposes the core flux change (Lenz)",
     "Watch out: 'adds to the flux' is the natural wrong guess"
    ]
   },
@@ -36,31 +36,31 @@
    "title": "4 Current ratio, power in = out",
    "status": "in_progress",
    "leaves": [
-    "Ideal: power in = power out (no loss)",
-    "Watch out: step up changes voltage, not energy",
-    "Power P = V x I, W",
-    "Output current 10 A = P / V (answer given by learner)",
-    "Load sets output current; source supplies power",
-    "Watch out: transformer creates no energy (learner said it twice)",
-    "Current flips: big voltage side, small current (1 in 10)"
+    "How: ideal transformer: power in = power out (no loss)",
+    "How: power P = V × I, in watts",
+    "How: the load sets output current; the source supplies power",
+    "Numbers: output current 10 A = P / V (learner's answer)",
+    "Numbers: current flips: big-voltage side, small current (1 in 10)",
+    "Watch out: stepping up changes voltage, not energy",
+    "Watch out: a transformer creates no energy (learner said it twice)"
    ]
   },
   {
    "title": "5 Load sets current (Ohm's law)",
    "status": "in_progress",
    "leaves": [
-    "23 V over 4.6 ohm = 5 A (learner, by Ohm's law)",
-    "Output current sets from the load (I = V / R)",
-    "Primary draws 1 A for 10 A out (learner, correct)"
+    "How: the load sets output current (I = V / R)",
+    "Numbers: 23 V over 4.6 ohm = 5 A (learner, Ohm's law)",
+    "Numbers: primary draws 1 A for 10 A out (learner, correct)"
    ]
   },
   {
    "title": "6 Why AC, not DC",
    "status": "in_progress",
    "leaves": [
-    "Steady DC: no changing flux, so no EMF",
-    "Watch out: volts are not the issue; change is",
-    "Mains is AC so the flux keeps changing"
+    "How: steady DC gives no changing flux, so no EMF",
+    "How: mains is AC, so the flux keeps changing",
+    "Watch out: volts are not the issue; change is"
    ]
   },
   {
@@ -82,17 +82,14 @@
  "visuals": [
   {
    "file": "visuals/coil_field.svg",
-   "aspect": 0.4642857142857143,
    "idea": 1
   },
   {
    "file": "visuals/emf_vs_flux.svg",
-   "aspect": 0.5714285714285714,
    "idea": 1
   },
   {
    "file": "visuals/energy_balance.svg",
-   "aspect": 0.5357142857142857,
    "idea": 4
   }
  ],

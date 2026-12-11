@@ -56,3 +56,29 @@ from sketch import Rough  # noqa: E402
 r = Rough(1)
 assert [round(r.rand(), 6) for _ in range(2)] == [2.2e-05, 0.085032]
 print("ok: rough.js random sequence matches")
+
+# A line drawn leftwards and upwards is bounded by its points, not by x + width from its first point.
+from sketch import Board  # noqa: E402
+b = Board()
+b.line([(100, 100), (0, 0)])
+assert 'viewBox="-24 -24 148 148"' in b.svg(), b.svg()[:200]
+print("ok: line bounds follow their points")
+
+# A dense dashed series is one subpath, so the dash pattern runs along it instead of restarting each segment.
+b = Board()
+b.line([(i, (i % 7) * 3) for i in range(0, 300, 4)], dashed=True)
+path = [l for l in b.svg().split("\n") if "stroke-dasharray" in l]
+assert len(path) == 1 and path[0].count("M") == 1, path
+print("ok: dashed series is one subpath")
+
+# Every example follows SKILL.md's leaf rule: a label from mindmap.ORDER, then at most 12 words.
+import glob  # noqa: E402
+from mindmap import ORDER  # noqa: E402
+labels = tuple(l for l in ORDER if l)
+for path in glob.glob(os.path.join(os.path.dirname(__file__), "..", "examples", "*", "*.json")):
+    for idea in json.load(open(path))["ideas"]:
+        for leaf in idea.get("leaves", []):
+            name = os.path.basename(path)
+            assert ":" in leaf and leaf.split(":", 1)[0].lower() in labels, f"{name}: unlabelled leaf {leaf!r}"
+            assert len(leaf.split()) <= 12, f"{name}: {len(leaf.split())} words in {leaf!r}"
+print("ok: example leaves are labelled and at most 12 words")
