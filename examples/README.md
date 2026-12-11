@@ -10,4 +10,4 @@ Simulated 12-turn sessions: one model played the tutor following the skill, and 
 
 These ran on the first version of the skill. Each transcript ends with a friction log; the fixes it led to (pacing, mastery-gated status, the impatience and expert rules, aspect read from the SVG) are in the current `SKILL.md`. Open `mindmap.html` in a browser, or drag the `.excalidraw` file onto excalidraw.com.
 
-`expert-learner-bayes/bayes-ab-top.svg` is the README preview: `bayes-ab.svg` with its viewBox cut just below idea 1's lane. Recut it after rebuilding that map. The Bayes charts come from `visuals/charts.py`, one seeded run.
+`expert-learner-bayes/bayes-ab-top.svg` is the README preview: `bayes-ab.svg` with its viewBox cut just below idea 1's lane. Recut it after rebuilding that map. Each example's charts come from its `visuals/charts.py`; rerun it, then rebuild the map.

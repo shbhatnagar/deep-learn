@@ -204,8 +204,9 @@ class Board:
 
     def svg(self, margin=24):
         r = random.Random(11)
-        xs = [v for e in self.els for v in (e["x"], e["x"] + e["width"])]
-        ys = [v for e in self.els for v in (e["y"], e["y"] + e["height"])]
+        # Lines and arrows are bounded by their points: their x, y is the first point, not the top-left corner.
+        xs = [v for e in self.els if "points" not in e for v in (e["x"], e["x"] + e["width"])]
+        ys = [v for e in self.els if "points" not in e for v in (e["y"], e["y"] + e["height"])]
         for e in self.els:
             if "points" in e:
                 xs += [e["x"] + p[0] for p in e["points"]]
@@ -432,7 +433,9 @@ def _path_svg(e, r=None):
     g = _rough_for(e)
     if len(pts) > 3:  # dense data curves: gentler hand so the data stays readable
         g.roughness *= 0.5
-    ops = g.curve(pts) if e.get("roundness") and len(pts) > 2 else g.linear(pts) if len(pts) > 2 else g.double_line(*pts[0], *pts[1])
+    # A dashed line through many points is one curve: per-segment subpaths restart the dash and look solid.
+    smooth = e.get("roundness") or e["strokeStyle"] != "solid"
+    ops = g.curve(pts) if smooth and len(pts) > 2 else g.linear(pts) if len(pts) > 2 else g.double_line(*pts[0], *pts[1])
     out = [_stroke(e, ops)]
     if e.get("endArrowhead") == "arrow":
         (ax, ay), (bx, by) = pts[-2], pts[-1]

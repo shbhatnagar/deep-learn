@@ -86,7 +86,7 @@ Every concept, symbol, unit, diagram and mistake from the session goes onto a ha
 - one framed lane per idea, in learning order, with its diagrams beside it;
 - a progress line and a "Resume here" box at the top, for the next session.
 
-[![Top of a revision mind map from a Bayesian A/B testing session: progress, resume box and the first idea's lane](examples/expert-learner-bayes/bayes-ab-top.svg?v=1.1.1)](examples/expert-learner-bayes/bayes-ab.svg)
+[![Top of a revision mind map from a Bayesian A/B testing session: progress, resume box and the first idea's lane](examples/expert-learner-bayes/bayes-ab-top.svg?v=1.1.2)](examples/expert-learner-bayes/bayes-ab.svg)
 
 The top of the map: idea 1 of 7. [Open the full map](examples/expert-learner-bayes/bayes-ab.svg) for all seven lanes and the glossary.
 

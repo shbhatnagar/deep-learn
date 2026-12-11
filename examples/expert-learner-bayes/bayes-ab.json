@@ -14,7 +14,7 @@
     "How: posterior = likelihood × prior, rescaled; a flat prior drops out",
     "How: the data are fixed, p is random (the threshold idea)",
     "Numbers: sd shrinks as 1/√n; doubling visitors gives ×0.7068",
-    "Your field: 95% intervals are familiar; ask what they claim",
+    "Status: 95% intervals familiar from your field; ask what they claim",
     "Status: Feynman passed, plain words, no jargon",
     "Watch out: p (rate) is not P (probability)",
     "Watch out: P(pB > A's median) 0.997 ≠ P(B beats A) 0.9735"
