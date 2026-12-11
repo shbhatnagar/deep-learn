@@ -81,10 +81,6 @@
  ],
  "visuals": [
   {
-   "file": "visuals/map_overview.svg",
-   "aspect": 0.821
-  },
-  {
    "file": "visuals/coil_field.svg",
    "aspect": 0.4642857142857143,
    "idea": 1

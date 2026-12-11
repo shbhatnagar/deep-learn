@@ -17,7 +17,6 @@
     "A, B  public values sent: A = g^a mod p (confusion: capital letter, not the exponent)"
   ],
   "visuals": [
-    {"file": "visuals/core_ideas_map.svg", "aspect": 0.4286, "width": 700},
     {"file": "visuals/powers_of_5_mod_23.svg", "aspect": 0.1857, "width": 700, "idea": 3},
     {"file": "visuals/mitm_exchange.svg", "aspect": 0.3714, "width": 700, "idea": 6}
   ],

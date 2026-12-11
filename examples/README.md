@@ -9,3 +9,5 @@ Simulated 12-turn sessions: one model played the tutor following the skill, and 
 | `expert-learner-bayes` | Statistician learning Bayesian A/B testing, jumps ahead | Pitching at expert level, the credible vs confidence interval trap |
 
 These ran on the first version of the skill. Each transcript ends with a friction log; the fixes it led to (pacing, mastery-gated status, the impatience and expert rules, aspect read from the SVG) are in the current `SKILL.md`. Open `mindmap.html` in a browser, or drag the `.excalidraw` file onto excalidraw.com.
+
+`expert-learner-bayes/bayes-ab-top.svg` is the README preview: `bayes-ab.svg` with its viewBox cut just below idea 1's lane. Recut it after rebuilding that map. The Bayes charts come from `visuals/charts.py`, one seeded run.

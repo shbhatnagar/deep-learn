@@ -36,10 +36,19 @@ assert len(img) == 1 and abs(img[0]["height"] / img[0]["width"] - 0.5) < 1e-9  #
 assert "Watch out" in open(os.path.join(d, "mindmap.html")).read()
 # Lanes, not a tree: the only arrows join consecutive ideas, so 2 ideas give exactly 1 arrow.
 assert sum(e["type"] == "arrow" for e in doc["elements"]) == 1
-# Empty ideas list still builds.
+# Leaves sort by label in every lane; the progress line and two-column glossary render.
+d, out = build({"title": "T", "ideas": [{"title": "1 A", "status": "learned",
+    "leaves": ["Watch out: trap", "Numbers: 3", "plain", "Picture: image", "How: mechanism"]}, {"title": "2 B"}],
+    "glossary": ["p   rate, unitless", "mod remainder"]})
+assert out.returncode == 0, out.stderr
+texts = [e["text"].replace("\n", " ") for e in json.load(open(os.path.join(d, "topic.excalidraw")))["elements"] if e["type"] == "text"]
+order = [t.split(":")[0] for t in texts if t.split(":")[0] in ("Picture", "How", "Numbers", "plain", "Watch out")]
+assert order == ["Picture", "How", "Numbers", "plain", "Watch out"], order
+assert "1 of 2 learned · 0 in progress · next: 2 B" in texts
+assert "p" in texts and "rate, unitless" in texts and "mod" in texts and "remainder" in texts
 d, out = build({"title": "T", "ideas": []})
 assert out.returncode == 0, out.stderr
-print("ok: 3 builds (empty ideas too); aspect from viewBox; 2 builds, prereqs, watch-out, resume, glossary and visual all rendered")
+print("ok: 4 builds; label order, progress line and glossary columns; 3 builds (empty ideas too); aspect from viewBox; 2 builds, prereqs, watch-out, resume, glossary and visual all rendered")
 
 # The ported rough.js generator must match JavaScript's Park-Miller sequence (Math.imul based), so seeds draw the same.
 sys.path.insert(0, os.path.dirname(SCRIPT))
